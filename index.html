@@ -1,15 +1,685 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.6">
-  <style type="text/css">
-    body {background-color: #f4f5fa}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f6f7fb">
+<title>KPOP Trader Demo — Universal responsive</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --surface-2: #f0f2f7;
+  --surface-3: #e9edf5;
+  --ink: #181c28;
+  --muted: #667085;
+  --line: #dfe3eb;
+  --brand: #5b47d6;
+  --brand-dark: #4636b0;
+  --brand-soft: #efedff;
+  --accent: #c24578;
+  --success: #147d64;
+  --success-soft: #e7f7f2;
+  --warning: #9a6711;
+  --warning-soft: #fff4d9;
+  --danger: #a63b45;
+  --danger-soft: #fdebed;
+  --shadow: 0 8px 24px rgba(28, 36, 58, .08);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --nav-height: 72px;
+}
+* { box-sizing: border-box; animation: none !important; transition: none !important; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+body { -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+button, input, textarea, select { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid rgba(91,71,214,.24); outline-offset: 2px; }
+.app-shell { min-height: 100vh; background: var(--bg); }
+.topbar {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 64px; padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
+  background: rgba(246,247,251,.98); border-bottom: 1px solid var(--line);
+}
+.brand-wrap { min-width: 0; }
+.brand { font-size: 18px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.version { margin-top: 3px; color: var(--muted); font-size: 11px; }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn, .mode-btn {
+  min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 8px 11px; font-weight: 700; cursor: pointer;
+}
+.icon-btn { min-width: 44px; padding: 8px; }
+.mode-btn { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.main { width: 100%; margin: 0 auto; padding: 14px 14px calc(var(--nav-height) + 28px + env(safe-area-inset-bottom)); }
+.screen-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 4px 0 14px; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { font-size: 25px; line-height: 1.15; letter-spacing: -.03em; margin-bottom: 6px; }
+h2 { font-size: 20px; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 10px; }
+h3 { font-size: 16px; line-height: 1.3; margin-bottom: 8px; }
+.subtle { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.eyebrow { color: var(--brand); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 5px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+.panel.flat { box-shadow: none; }
+.panel.soft { background: var(--brand-soft); border-color: #dcd7ff; }
+.panel.success { background: var(--success-soft); border-color: #bee9dc; }
+.panel.warning { background: var(--warning-soft); border-color: #efdca4; }
+.panel.danger { background: var(--danger-soft); border-color: #efc1c6; }
+.notice { border-left: 4px solid var(--brand); }
+.notice-title { font-weight: 800; margin-bottom: 4px; }
+.row { display: flex; align-items: center; gap: 10px; }
+.row.between { justify-content: space-between; }
+.row.wrap { flex-wrap: wrap; }
+.stack { display: grid; gap: 10px; }
+.grid { display: grid; gap: 12px; }
+.card-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.card-tile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 4px 14px rgba(28,36,58,.06); }
+.card-art { position: relative; aspect-ratio: 3 / 4; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; background: linear-gradient(145deg, var(--art1), var(--art2)); overflow: hidden; }
+.card-art::before { content: ""; position: absolute; width: 120px; height: 120px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; right: -42px; top: -36px; }
+.card-art::after { content: ""; position: absolute; width: 72px; height: 72px; background: rgba(255,255,255,.12); border-radius: 18px; left: -22px; bottom: 18px; transform: rotate(22deg); }
+.card-art > * { position: relative; z-index: 1; }
+.art-group { font-size: 11px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
+.art-member { font-size: 24px; line-height: .95; font-weight: 900; letter-spacing: -.04em; word-break: break-word; }
+.art-edition { font-size: 10px; font-weight: 700; opacity: .9; }
+.card-body { padding: 11px; }
+.card-name { font-size: 14px; font-weight: 800; line-height: 1.25; margin-bottom: 4px; }
+.card-meta { color: var(--muted); font-size: 11px; line-height: 1.35; }
+.card-actions { display: flex; gap: 7px; margin-top: 10px; }
+.card-actions .btn { flex: 1; min-height: 38px; padding: 7px 8px; font-size: 11px; }
+.badge, .chip { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; font-weight: 800; }
+.badge { padding: 5px 8px; font-size: 10px; background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+.badge.brand { background: var(--brand-soft); color: var(--brand-dark); border-color: #dcd7ff; }
+.badge.hot { background: var(--danger-soft); color: var(--danger); border-color: #efc1c6; }
+.badge.success { background: var(--success-soft); color: var(--success); border-color: #bee9dc; }
+.badge.warning { background: var(--warning-soft); color: var(--warning); border-color: #efdca4; }
+.chip { min-height: 38px; padding: 8px 12px; font-size: 12px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
+.chip.active { background: var(--brand); color: white; border-color: var(--brand); }
+.btn { min-height: 44px; border: 1px solid transparent; border-radius: 13px; padding: 10px 14px; background: var(--brand); color: white; font-weight: 800; cursor: pointer; text-align: center; }
+.btn:hover { filter: none; }
+.btn.secondary { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.btn.ghost { background: transparent; color: var(--brand-dark); border-color: #dcd7ff; }
+.btn.danger { background: var(--danger); color: #fff; }
+.btn.block { width: 100%; }
+.btn.small { min-height: 38px; padding: 7px 10px; font-size: 12px; }
+.btn:disabled { background: var(--surface-2); color: #98a2b3; border-color: var(--line); cursor: not-allowed; }
+.link-btn { border: 0; background: transparent; color: var(--brand-dark); font-weight: 800; padding: 6px 0; min-height: 38px; cursor: pointer; text-align: left; }
+.stat-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.stat { min-height: 72px; padding: 10px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-2); text-align: left; cursor: pointer; }
+.stat-label { color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.stat-value { margin-top: 5px; font-size: 15px; font-weight: 900; }
+.section-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 9px; }
+.section-title h2, .section-title h3 { margin: 0; }
+.hot-zone { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.hot-item { display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+.mini-art { width: 58px; aspect-ratio: 3/4; flex: 0 0 auto; border-radius: 10px; background: linear-gradient(145deg, var(--art1), var(--art2)); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 12px; text-align: center; padding: 5px; }
+.progress-wrap { height: 10px; background: var(--surface-3); border-radius: 999px; overflow: hidden; }
+.progress-bar { height: 100%; width: var(--progress); background: var(--brand); }
+.guided-bar { margin-bottom: 14px; }
+.guided-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 800; color: var(--muted); margin-bottom: 8px; }
+.checklist { display: grid; gap: 8px; }
+.check-item { display: flex; gap: 10px; align-items: flex-start; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.check-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; flex: 0 0 auto; font-size: 12px; font-weight: 900; }
+.check-item.done .check-dot { background: var(--success); color: white; border-color: var(--success); }
+.check-item.current { border-color: var(--brand); background: var(--brand-soft); }
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; min-height: calc(var(--nav-height) + env(safe-area-inset-bottom)); padding: 7px 6px calc(7px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(5,1fr); background: rgba(255,255,255,.98); border-top: 1px solid var(--line); }
+.nav-item { min-height: 54px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font-size: 10px; font-weight: 800; display: grid; place-items: center; gap: 2px; cursor: pointer; }
+.nav-item .nav-icon { font-size: 19px; line-height: 1; }
+.nav-item.active { color: var(--brand-dark); background: var(--brand-soft); }
+.back-row { margin-bottom: 10px; }
+.detail-layout { display: grid; gap: 14px; }
+.detail-art { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); }
+.detail-art .card-art { min-height: 360px; }
+.trader { display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.avatar { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 50%; background: var(--brand-soft); color: var(--brand-dark); font-weight: 900; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compare-card { padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.compare-card.selected { border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-soft) inset; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.kv:last-child { border-bottom: 0; }
+.kv strong { text-align: right; }
+.tab-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 3px; -webkit-overflow-scrolling: touch; }
+.empty { text-align: center; padding: 28px 18px; color: var(--muted); }
+.stars { display: flex; gap: 7px; }
+.star { min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 21px; color: #aeb5c2; cursor: pointer; }
+.star.active { color: #c58b13; background: var(--warning-soft); border-color: #efdca4; }
+.field { display: grid; gap: 6px; }
+.field label { font-size: 12px; font-weight: 800; color: var(--muted); }
+textarea, input[type="text"] { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 11px; min-height: 44px; }
+textarea { min-height: 92px; resize: vertical; }
+.feedback-option { display: flex; align-items: center; gap: 9px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; background: var(--surface); }
+.feedback-option input { width: 20px; height: 20px; }
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(20,25,38,.58); display: grid; align-items: end; padding: 12px; }
+.modal-backdrop[hidden] { display: none; }
+.modal { width: 100%; max-height: calc(100vh - 24px - env(safe-area-inset-top)); overflow: auto; background: var(--surface); border-radius: 22px; padding: 18px; box-shadow: 0 24px 80px rgba(0,0,0,.28); }
+.modal-head { position: sticky; top: -18px; background: var(--surface); padding: 4px 0 10px; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.modal-head h2 { margin: 0; }
+.welcome { min-height: 100vh; padding: calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom)); display: grid; place-items: center; background: linear-gradient(180deg, #f6f7fb 0%, #ece9ff 100%); }
+.welcome-card { width: 100%; max-width: 560px; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 22px; box-shadow: var(--shadow); }
+.logo-mark { width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; background: var(--brand); color: white; font-size: 24px; margin-bottom: 16px; }
+.choice-grid { display: grid; gap: 12px; margin-top: 18px; }
+.choice { text-align: left; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); min-height: 110px; cursor: pointer; }
+.choice strong { display: block; font-size: 16px; margin-bottom: 5px; }
+.choice.primary { border-color: var(--brand); background: var(--brand-soft); }
+.disclaimer { font-size: 11px; color: var(--muted); line-height: 1.45; margin-top: 16px; }
+.mode-menu { display: grid; gap: 8px; }
+.mode-option { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); padding: 10px 12px; font-weight: 800; cursor: pointer; text-align: left; }
+.mode-option.current { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-dark); }
+.mode-option.reset { color: var(--danger); border-color: #efc1c6; background: var(--danger-soft); }
+.toast { position: fixed; z-index: 120; left: 50%; bottom: calc(var(--nav-height) + 18px + env(safe-area-inset-bottom)); transform: translateX(-50%); max-width: calc(100vw - 28px); background: #181c28; color: #fff; border-radius: 12px; padding: 11px 14px; font-size: 12px; font-weight: 700; box-shadow: var(--shadow); }
+.toast[hidden] { display: none; }
+.summary-box { white-space: pre-wrap; background: #111522; color: #f3f5fb; border-radius: 14px; padding: 14px; font-size: 12px; line-height: 1.5; max-height: 310px; overflow: auto; user-select: text; }
+.desktop-rail { display: none; }
+.prototype-label { display: inline-flex; padding: 5px 8px; border-radius: 999px; background: var(--warning-soft); border: 1px solid #efdca4; color: var(--warning); font-size: 10px; font-weight: 900; }
+.hidden { display: none !important; }
+
+body.universal-layout .main { max-width: 1180px; }
+@media (min-width: 760px){
+  body.universal-layout .modal-backdrop { align-items: center; justify-items: center; }
+  body.universal-layout .modal { max-width: 560px; }
+  body.universal-layout .card-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  body.universal-layout .hot-zone { grid-template-columns: 1fr 1fr; }
+  body.universal-layout .detail-layout { grid-template-columns: minmax(280px,.75fr) minmax(360px,1.25fr); align-items: start; }
+  body.universal-layout .detail-art { position: sticky; top: 84px; }
+  body.universal-layout .choice-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1020px){
+  body.universal-layout .app-shell { padding-left: 180px; }
+  body.universal-layout .topbar { left: 180px; }
+  body.universal-layout .bottom-nav { display: none; }
+  body.universal-layout .desktop-rail { display: grid; position: fixed; left: 0; top: 0; bottom: 0; z-index: 40; width: 180px; padding: 28px 12px; background: #fff; border-right: 1px solid var(--line); align-content: center; gap: 8px; }
+  body.universal-layout .desktop-rail .nav-item { display: flex; justify-content: flex-start; padding: 0 14px; font-size: 12px; }
+  body.universal-layout .main { padding-bottom: 34px; }
+  body.universal-layout .card-grid { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  body.universal-layout .compare-grid { max-width: 760px; }
+}
+@media (max-width: 420px){
+  body.universal-layout .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 340px){
+  body.universal-layout .card-grid { grid-template-columns: 1fr; }
+  body.universal-layout .stat-row { grid-template-columns: 1fr; }
+}
+
+</style>
 </head>
-<body>
+<body class="universal-layout">
+<div id="root"></div>
+<div id="modalBackdrop" class="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">Information</div><h2 id="modalTitle">Details</h2></div><button class="icon-btn" id="modalClose" aria-label="Close dialog">✕</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script>
+(function(){
+'use strict';
+const APP_VERSION = 'Universal responsive';
+const STORAGE_KEY = 'kpopTraderDemoState_v3';
+const initialCards = [
+  {id:'u1', owned:true, tradeReady:true, wishlist:false, group:'SHINee', member:'Key', series:'Atlantis Archive', edition:'Tour Exclusive', year:2021, rarity:'Rare', demand:72, value:54, note:'A tour-exclusive concept card with a clean archival finish.', art1:'#4158D0', art2:'#C850C0'},
+  {id:'u2', owned:true, tradeReady:true, wishlist:false, group:'BLACKPINK', member:'Rosé', series:'Born Pink', edition:'First Press', year:2022, rarity:'Epic', demand:86, value:82, note:'First-press card recognized for its limited album-run styling.', art1:'#202020', art2:'#c24578'},
+  {id:'u3', owned:true, tradeReady:true, wishlist:false, group:'ENHYPEN', member:'Jake', series:'Dark Blood', edition:'Album Lucky Draw', year:2023, rarity:'Rare', demand:78, value:63, note:'A lucky-draw edition from a highly traded album cycle.', art1:'#3a1c71', art2:'#d76d77'},
+  {id:'u4', owned:true, tradeReady:false, wishlist:false, group:'BTS', member:'Jimin', series:'Map of the Soul', edition:'Standard Album', year:2020, rarity:'Uncommon', demand:81, value:48, note:'A dependable collection anchor from a major era.', art1:'#654ea3', art2:'#eaafc8'},
+  {id:'u5', owned:true, tradeReady:false, wishlist:false, group:'SHINee', member:'Taemin', series:'Never Gonna Dance Again', edition:'Limited', year:2020, rarity:'Epic', demand:83, value:79, note:'A limited solo-era card held as part of the user’s core collection.', art1:'#0f2027', art2:'#2c5364'},
+  {id:'u6', owned:true, tradeReady:true, wishlist:false, group:'BLACKPINK', member:'Jisoo', series:'The Album', edition:'Store Exclusive', year:2020, rarity:'Rare', demand:75, value:60, note:'A store-exclusive card with steady collector interest.', art1:'#93291e', art2:'#ed213a'},
+  {id:'m1', owned:false, tradeReady:false, wishlist:true, group:'BTS', member:'Jungkook', series:'Love Yourself', edition:'Broadcast Limited', year:2018, rarity:'Legendary', demand:96, value:98, note:'A fictitious broadcast-limited demo card positioned as the featured rare discovery.', art1:'#6a11cb', art2:'#2575fc', listing:{trader:'MinaPark', trust:4.9, trades:218, expires:'2h 18m'}},
+  {id:'m2', owned:false, tradeReady:false, wishlist:false, group:'BLACKPINK', member:'Lisa', series:'Born Pink', edition:'Tour VIP', year:2023, rarity:'Epic', demand:91, value:90, note:'A fictitious VIP tour card with strong simulated demand.', art1:'#1f1c2c', art2:'#c24578', listing:{trader:'SeoulSleeves', trust:4.8, trades:164, expires:'5h 42m'}},
+  {id:'m3', owned:false, tradeReady:false, wishlist:false, group:'SHINee', member:'Minho', series:'Hard', edition:'Fansign', year:2023, rarity:'Epic', demand:84, value:76, note:'A fictitious fansign card aimed at legacy-group specialists.', art1:'#134e5e', art2:'#71b280', listing:{trader:'PearlAqua', trust:5.0, trades:302, expires:'1d 3h'}},
+  {id:'m4', owned:false, tradeReady:false, wishlist:true, group:'ENHYPEN', member:'Sunghoon', series:'Orange Blood', edition:'First Press', year:2023, rarity:'Rare', demand:88, value:73, note:'A fictitious first-press card with high multi-market interest.', art1:'#f46b45', art2:'#eea849', listing:{trader:'MoonTradeCo', trust:4.7, trades:121, expires:'8h 10m'}},
+  {id:'m5', owned:false, tradeReady:false, wishlist:false, group:'BTS', member:'RM', series:'Indigo', edition:'Pop-up Exclusive', year:2022, rarity:'Rare', demand:79, value:67, note:'A fictitious pop-up exclusive for solo-era collectors.', art1:'#355c7d', art2:'#c06c84', listing:{trader:'NamjoonArchive', trust:4.9, trades:189, expires:'12h 08m'}},
+  {id:'m6', owned:false, tradeReady:false, wishlist:false, group:'BLACKPINK', member:'Jennie', series:'Solo Archive', edition:'Anniversary', year:2024, rarity:'Epic', demand:89, value:88, note:'A fictitious anniversary card used to demonstrate specialist demand.', art1:'#42275a', art2:'#734b6d', listing:{trader:'PinkVault', trust:4.8, trades:247, expires:'7h 32m'}}
+];
+const initialState = {
+  mode:null,
+  currentTab:'marketplace',
+  view:{name:'tab', payload:null},
+  cards:initialCards,
+  selectedTargetId:null,
+  selectedOfferId:null,
+  selectedTrader:null,
+  pendingTrade:null,
+  trades:[
+    {id:'t-seed-1', from:'BTS V Proof Standard', to:'BLACKPINK Rosé Born Pink First Press', partner:'CardCloud88', rated:true, stars:5, date:'Demo history'},
+    {id:'t-seed-2', from:'ENHYPEN Heeseung Album', to:'SHINee Key Atlantis Archive', partner:'PearlAqua', rated:true, stars:5, date:'Demo history'}
+  ],
+  ratingDraft:{stars:0,tags:[],again:null,comment:''},
+  feedback:{cardInfo:'',comparison:'',trustNeed:'',assetsUse:'',profileUse:'',overall:''},
+  feedbackSeen:{card:false,compare:false,trade:false,assets:false,profile:false},
+  guidedCompleted:[],
+  trader:{name:'NariCollector', rank:'Verified Trader', nextRank:'Elite Negotiator', progress:76, trust:4.9, completedTrades:147, badges:['Multi-Group Trader','SHINee Legacy Collector','First Press Tracker']},
+  lastSavedAt:null
+};
+const milestones = [
+  {id:'browse', label:'Explore the Marketplace', hint:'Open a featured marketplace card.'},
+  {id:'inspect', label:'Inspect a Card', hint:'Review the card and its rarity, demand, or value.'},
+  {id:'opportunity', label:'Review a Trader', hint:'Open an available trader and begin a trade.'},
+  {id:'compare', label:'Compare the Swap', hint:'Choose one of your trade-ready cards and review the comparison.'},
+  {id:'trade', label:'Complete the Trade', hint:'Review and confirm the simulated swap.'},
+  {id:'rate', label:'Rate the Transaction', hint:'Submit transaction feedback.'},
+  {id:'assets', label:'Review Updated Assets', hint:'Visit Assets to see the collection change.'},
+  {id:'profile', label:'Review Your Profile', hint:'Visit Profile to see rank, badges, and recent trades.'},
+  {id:'feedback', label:'Prepare Feedback', hint:'Open the feedback summary and share it with the facilitator.'}
+];
+const hadStoredStateAtLaunch = storedStateExists();
+let startupChoicePending = hadStoredStateAtLaunch;
+let state = loadState();
+let modalAction = null;
+let toastTimer = null;
+
+function deepClone(obj){ return JSON.parse(JSON.stringify(obj)); }
+function safeStorageAvailable(){ try { const k='__kpop_test__'; localStorage.setItem(k,'1'); localStorage.removeItem(k); return true; } catch(e){ return false; } }
+function storedStateExists(){ if(!safeStorageAvailable()) return false; try{return !!localStorage.getItem(STORAGE_KEY);}catch(e){return false;} }
+function loadState(){
+  if(!safeStorageAvailable()) return deepClone(initialState);
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return deepClone(initialState);
+    const parsed = JSON.parse(raw);
+    if(!parsed || !Array.isArray(parsed.cards)) return deepClone(initialState);
+    return parsed;
+  }catch(e){ return deepClone(initialState); }
+}
+function saveState(){
+  state.lastSavedAt = new Date().toISOString();
+  if(!safeStorageAvailable()) return;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function clearSaved(){ if(safeStorageAvailable()){ try{ localStorage.removeItem(STORAGE_KEY); }catch(e){} } }
+function hasMeaningfulSavedState(){ return !!(state.mode || state.trades.length>2 || state.guidedCompleted.length || Object.values(state.feedback).some(Boolean)); }
+function cardById(id){ return state.cards.find(c=>c.id===id); }
+function ownedCards(){ return state.cards.filter(c=>c.owned); }
+function marketCards(){ return state.cards.filter(c=>!c.owned && c.listing); }
+function currentUnratedTrade(){ return [...state.trades].reverse().find(t=>!t.rated && t.id!=='t-seed-1' && t.id!=='t-seed-2'); }
+function escapeHtml(s){ return String(s ?? '').replace(/[&<>'"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch])); }
+function artStyle(card){ return `--art1:${card.art1};--art2:${card.art2}`; }
+function rarityScore(r){ return ({Uncommon:1,Rare:2,Epic:3,Legendary:4})[r] || 1; }
+function riskLabel(offer,target){
+  const diff = target.value - offer.value;
+  if(diff >= 18) return {label:'High Opportunity', className:'success', note:'The target card carries substantially higher simulated market value.'};
+  if(diff >= -8) return {label:'Balanced Swap', className:'warning', note:'The cards sit within a similar simulated value range.'};
+  return {label:'Collector Preference Trade', className:'hot', note:'You are offering higher simulated value, so personal collection goals matter most.'};
+}
+function markMilestone(id){
+  if(!state.guidedCompleted.includes(id)) state.guidedCompleted.push(id);
+  saveState();
+}
+function inferMilestones(){
+  if(state.view.name==='card') markMilestone('browse');
+  if(state.feedbackSeen.card) markMilestone('inspect');
+  if(state.selectedTargetId) markMilestone('opportunity');
+  if(state.pendingTrade || state.feedbackSeen.compare) markMilestone('compare');
+  if(state.trades.length>2) markMilestone('trade');
+  if(state.trades.some(t=>t.rated && t.id!=='t-seed-1' && t.id!=='t-seed-2')) markMilestone('rate');
+  if(state.feedbackSeen.assets) markMilestone('assets');
+  if(state.feedbackSeen.profile) markMilestone('profile');
+}
+function nextMilestone(){ inferMilestones(); return milestones.find(m=>!state.guidedCompleted.includes(m.id)) || null; }
+function showToast(message){
+  const t=document.getElementById('toast'); t.textContent=message; t.hidden=false;
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{t.hidden=true;},2200);
+}
+function openModal(title, body, options={}){
+  document.getElementById('modalEyebrow').textContent=options.eyebrow || 'Information';
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').innerHTML=body;
+  document.getElementById('modalBackdrop').hidden=false;
+  document.body.style.overflow='hidden';
+  modalAction=options.onOpen || null;
+  if(modalAction) modalAction();
+}
+function closeModal(){ document.getElementById('modalBackdrop').hidden=true; document.body.style.overflow=''; modalAction=null; }
+document.getElementById('modalClose').addEventListener('click',closeModal);
+document.getElementById('modalBackdrop').addEventListener('click',e=>{ if(e.target.id==='modalBackdrop') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+function modeChoiceScreen(resume=false){
+  const resumePanel = resume ? `<div class="panel soft"><div class="notice-title">Previous demo found</div><div class="subtle">Resume the saved experience or start fresh and choose a new mode.</div><div class="stack" style="margin-top:12px"><button class="btn block" data-action="resume">Resume Previous Demo</button><button class="btn secondary block" data-action="start-fresh">Start Fresh</button></div></div>` : '';
+  return `<div class="welcome"><div class="welcome-card">
+    <div class="logo-mark">K</div>
+    <div class="row between"><div class="prototype-label">Clickable prototype</div><div class="subtle">${APP_VERSION}</div></div>
+    <h1 style="margin-top:14px">KPOP Trader Demo</h1>
+    <p class="subtle">Experience a premium marketplace concept for collecting and trading physical K-pop photocards.</p>
+    ${resumePanel}
+    <div id="modeChoices" class="${resume?'hidden':''}">
+      <div class="choice-grid">
+        <button class="choice primary" data-action="choose-mode" data-mode="guided"><strong>Guided Experience</strong><span class="subtle">Follow a flexible path through discovery, comparison, trade, rating, collection updates, and feedback.</span></button>
+        <button class="choice" data-action="choose-mode" data-mode="free"><strong>Explore Freely</strong><span class="subtle">Open every member-facing area in any order and create your own path through the demo.</span></button>
+      </div>
+    </div>
+    <div class="disclaimer"><strong>Prototype notice:</strong> Cards, listings, values, scarcity, traders, and transactions are fictitious and exist only to demonstrate the proposed experience. No real purchases or trades occur.</div>
+  </div></div>`;
+}
+function appShell(content){
+  return `<div class="app-shell">
+    <header class="topbar"><div class="brand-wrap"><div class="brand">KPOP Trader</div><div class="version">Demo • ${APP_VERSION}</div></div><div class="header-actions"><button class="icon-btn" data-action="open-feedback" aria-label="Open feedback summary">📝</button><button class="mode-btn" data-action="mode-menu">${state.mode==='guided'?'Guided Experience':'Explore Freely'} ▾</button></div></header>
+    <aside class="desktop-rail">${navMarkup(true)}</aside>
+    <main class="main">${state.mode==='guided'?guidedBanner():''}${content}</main>
+    <nav class="bottom-nav" aria-label="Primary navigation">${navMarkup(false)}</nav>
+  </div>`;
+}
+function navMarkup(desktop){
+  const items=[['marketplace','🛒','Marketplace'],['assets','📚','Assets'],['trade','⚡','Trade'],['rating','⭐','Rating'],['profile','👤','Profile']];
+  return items.map(([id,icon,label])=>`<button class="nav-item ${state.currentTab===id?'active':''}" data-action="nav" data-tab="${id}"><span class="nav-icon">${icon}</span><span>${label}</span></button>`).join('');
+}
+function guidedBanner(){
+  const next=nextMilestone();
+  const done=state.guidedCompleted.length;
+  const pct=Math.min(100,Math.round((done/milestones.length)*100));
+  if(!next) return `<section class="panel success guided-bar"><div class="row between"><div><div class="eyebrow">Guided Experience</div><div class="notice-title">Journey complete</div><div class="subtle">Review your feedback summary or continue exploring.</div></div><button class="btn small" data-action="open-feedback">Feedback</button></div></section>`;
+  return `<section class="panel soft guided-bar"><div class="guided-meta"><span>Guided Experience</span><span>${done} of ${milestones.length} complete</span></div><div class="progress-wrap"><div class="progress-bar" style="--progress:${pct}%"></div></div><div style="margin-top:11px"><div class="notice-title">Next: ${escapeHtml(next.label)}</div><div class="subtle">${escapeHtml(next.hint)}</div></div><button class="link-btn" data-action="guided-checklist">View journey checklist</button></section>`;
+}
+function infoButton(label,type,value){ return `<button class="stat" data-action="info" data-info="${type}" data-value="${escapeHtml(value)}"><div class="stat-label">${label}</div><div class="stat-value">${escapeHtml(value)}</div></button>`; }
+function cardTile(card,context='market'){
+  const secondary = context==='assets' ? `<button class="btn secondary" data-action="toggle-trade-ready" data-id="${card.id}">${card.tradeReady?'Trade-ready':'Mark trade-ready'}</button>` : `<button class="btn secondary" data-action="toggle-wishlist" data-id="${card.id}">${card.wishlist?'Saved':'Save'}</button>`;
+  return `<article class="card-tile">
+    <button class="card-art" style="${artStyle(card)};width:100%;border:0;text-align:left;cursor:pointer" data-action="open-card" data-id="${card.id}" aria-label="Open ${escapeHtml(card.group)} ${escapeHtml(card.member)} card">
+      <div class="art-group">${escapeHtml(card.group)}</div><div class="art-member">${escapeHtml(card.member)}</div><div class="art-edition">${escapeHtml(card.edition)}</div>
+    </button>
+    <div class="card-body"><div class="card-name">${escapeHtml(card.member)} • ${escapeHtml(card.series)}</div><div class="card-meta">${escapeHtml(card.rarity)} • ${card.year} • Demo value ${card.value}</div><div class="card-actions"><button class="btn" data-action="open-card" data-id="${card.id}">View</button>${secondary}</div></div>
+  </article>`;
+}
+function marketplaceScreen(){
+  const cards=marketCards();
+  const featured=cards.find(c=>c.id==='m1') || cards[0];
+  const hot1=cards.find(c=>c.id==='m2') || cards[0];
+  const hot2=cards.find(c=>c.id==='m4') || cards.find(c=>c.id!==hot1?.id) || cards[0];
+  const filteredCards=(state.marketFilter && state.marketFilter!=='all')?cards.filter(c=>c.group===state.marketFilter):cards;
+  return `<div class="screen-head"><div><div class="eyebrow">Marketplace</div><h1>Discover your next card</h1><p class="subtle">Card-first discovery with fixed demo values and simulated collector activity.</p></div><span class="prototype-label">Fictitious market</span></div>
+  ${featured?`<section class="panel notice"><div class="row between"><div><div class="notice-title">Rare discovery</div><div class="subtle">A ${escapeHtml(featured.edition).toLowerCase()} ${escapeHtml(featured.group)} ${escapeHtml(featured.member)} card is receiving exceptional simulated demand.</div></div><button class="btn small" data-action="open-card" data-id="${featured.id}">Inspect</button></div></section>`:''}
+  <div class="section-title"><h2>Hot zone</h2><button class="link-btn" data-action="info" data-info="hot-zone" data-value="Hot zone">What is this?</button></div>
+  <div class="hot-zone">
+    ${hot1?`<button class="hot-item" data-action="open-card" data-id="${hot1.id}" style="text-align:left;cursor:pointer"><div class="mini-art" style="${artStyle(hot1)}">${escapeHtml(hot1.member).slice(0,4).toUpperCase()}</div><div style="min-width:0"><div class="row wrap"><span class="badge hot">Demand spike</span><span class="badge">Ends ${escapeHtml(hot1.listing.expires)}</span></div><div class="card-name" style="margin-top:6px">${escapeHtml(hot1.member)} • ${escapeHtml(hot1.edition)}</div><div class="card-meta">${hot1.demand} demand • Demo value ${hot1.value}</div></div></button>`:''}
+    ${hot2?`<button class="hot-item" data-action="open-card" data-id="${hot2.id}" style="text-align:left;cursor:pointer"><div class="mini-art" style="${artStyle(hot2)}">${escapeHtml(hot2.member).slice(0,4).toUpperCase()}</div><div style="min-width:0"><div class="row wrap"><span class="badge warning">Ending soon</span><span class="badge brand">Wishlist match</span></div><div class="card-name" style="margin-top:6px">${escapeHtml(hot2.member)} • ${escapeHtml(hot2.edition)}</div><div class="card-meta">${hot2.demand} demand • Demo value ${hot2.value}</div></div></button>`:''}
+  </div>
+  <div class="section-title"><h2>Available cards</h2><button class="link-btn" data-action="market-filters">${state.marketFilter&&state.marketFilter!=='all'?'Filter: '+escapeHtml(state.marketFilter):'Filter'}</button></div>
+  ${filteredCards.length?`<div class="grid card-grid">${filteredCards.map(c=>cardTile(c,'market')).join('')}</div>`:`<section class="panel empty"><h3>No cards match this filter</h3><button class="btn secondary" data-action="clear-market-filter">Show all cards</button></section>`}`;
+}
+function cardDetailScreen(id){
+  const c=cardById(id); if(!c) return marketplaceScreen();
+  markMilestone('browse');
+  const listing = c.listing;
+  const stats = `${infoButton('Rarity','rarity',c.rarity)}${infoButton('Fan demand','demand',c.demand+'/100')}${infoButton('Market value','value',String(c.value))}`;
+  const action = c.owned ? `<button class="btn block" data-action="toggle-trade-ready" data-id="${c.id}">${c.tradeReady?'Remove from trade-ready':'Mark trade-ready'}</button>` : `<button class="btn block" data-action="view-opportunities" data-id="${c.id}">View Trade Opportunities</button>`;
+  return `<div class="back-row"><button class="link-btn" data-action="back">← Back</button></div>
+  <div class="detail-layout"><div class="detail-art"><div class="card-art" style="${artStyle(c)}"><div class="art-group">${escapeHtml(c.group)}</div><div class="art-member">${escapeHtml(c.member)}</div><div class="art-edition">${escapeHtml(c.series)} • ${escapeHtml(c.edition)} • ${c.year}</div></div></div>
+  <section class="panel"><div class="row between"><div><div class="eyebrow">${c.owned?'Owned card':'Marketplace card'}</div><h1>${escapeHtml(c.group)} ${escapeHtml(c.member)}</h1><p class="subtle">${escapeHtml(c.series)} • ${escapeHtml(c.edition)} • ${c.year}</p></div><button class="icon-btn" data-action="toggle-wishlist" data-id="${c.id}" aria-label="Toggle wishlist">${c.wishlist?'♥':'♡'}</button></div>
+  <p>${escapeHtml(c.note)}</p><div class="stat-row">${stats}</div>
+  <div class="section-title"><h3>Collector details</h3></div>
+  <div class="kv"><span>Physical format</span><strong>Photocard</strong></div><div class="kv"><span>Series</span><strong>${escapeHtml(c.series)}</strong></div><div class="kv"><span>Edition</span><strong>${escapeHtml(c.edition)}</strong></div><div class="kv"><span>Release year</span><strong>${c.year}</strong></div>
+  ${listing?`<div class="kv"><span>Offer expires</span><strong>${escapeHtml(listing.expires)}</strong></div>`:''}
+  <div class="stack" style="margin-top:14px">${action}<button class="btn secondary block" data-action="card-feedback">Was this information sufficient?</button></div></section></div>`;
+}
+function tradeOpportunitiesScreen(id){
+  const c=cardById(id); if(!c) return marketplaceScreen();
+  state.selectedTargetId=id; state.selectedTrader=null; saveState(); markMilestone('opportunity');
+  const l=c.listing;
+  const altTraders=[
+    l,
+    {trader:'BiasBinder',trust:4.8,trades:94,expires:'1d 6h'},
+    {trader:'SleeveCheck',trust:4.6,trades:71,expires:'2d 4h'}
+  ];
+  return `<div class="back-row"><button class="link-btn" data-action="back">← Card details</button></div><div class="screen-head"><div><div class="eyebrow">Trade opportunities</div><h1>${escapeHtml(c.group)} ${escapeHtml(c.member)}</h1><p class="subtle">Select a collector to review before proposing a swap.</p></div></div>
+  <section class="panel soft"><div class="row"><div class="mini-art" style="${artStyle(c)}">${escapeHtml(c.member).slice(0,4).toUpperCase()}</div><div><div class="card-name">${escapeHtml(c.series)} • ${escapeHtml(c.edition)}</div><div class="card-meta">${c.rarity} • Demand ${c.demand} • Demo value ${c.value}</div></div></div></section>
+  <div class="stack">${altTraders.map((t,i)=>`<article class="trader"><div class="avatar">${escapeHtml(t.trader).slice(0,2).toUpperCase()}</div><div><div class="card-name">${escapeHtml(t.trader)}</div><div class="card-meta">Trust ${t.trust} • ${t.trades} completed trades • ${escapeHtml(t.expires)}</div></div><button class="btn small ${i===0?'':'secondary'}" data-action="trader-preview" data-trader="${escapeHtml(t.trader)}" data-primary="${i===0?'yes':'no'}">Review</button></article>`).join('')}</div>`;
+}
+function tradeScreen(){
+  const target=cardById(state.selectedTargetId);
+  const tradeReady=ownedCards().filter(c=>c.tradeReady && (!target || c.id!==target.id));
+  if(!target) return `<div class="screen-head"><div><div class="eyebrow">Trade</div><h1>Build a card-to-card swap</h1><p class="subtle">Choose a marketplace card first, then select one of your trade-ready cards.</p></div></div><section class="panel empty"><h3>No target selected</h3><p>Browse the Marketplace to choose a card and an available trader.</p><button class="btn" data-action="nav" data-tab="marketplace">Browse Marketplace</button></section>`;
+  if(state.pendingTrade) return tradeComparisonScreen();
+  return `<div class="screen-head"><div><div class="eyebrow">Trade</div><h1>Select your offer</h1><p class="subtle">Choose one trade-ready card to compare against ${escapeHtml(target.group)} ${escapeHtml(target.member)}.</p></div></div>
+  <section class="panel soft"><div class="row"><div class="mini-art" style="${artStyle(target)}">${escapeHtml(target.member).slice(0,4).toUpperCase()}</div><div><div class="eyebrow">Target card</div><div class="card-name">${escapeHtml(target.member)} • ${escapeHtml(target.edition)}</div><div class="card-meta">Demo value ${target.value}</div></div></div></section>
+  ${tradeReady.length?`<div class="grid card-grid">${tradeReady.map(c=>`<article class="card-tile"><div class="card-art" style="${artStyle(c)}"><div class="art-group">${escapeHtml(c.group)}</div><div class="art-member">${escapeHtml(c.member)}</div><div class="art-edition">${escapeHtml(c.edition)}</div></div><div class="card-body"><div class="card-name">${escapeHtml(c.series)}</div><div class="card-meta">${c.rarity} • Demand ${c.demand} • Value ${c.value}</div><button class="btn block small" style="margin-top:10px" data-action="select-offer" data-id="${c.id}">Compare this card</button></div></article>`).join('')}</div>`:`<section class="panel empty"><h3>No trade-ready cards</h3><p>Visit Assets and mark a card as trade-ready.</p><button class="btn" data-action="nav" data-tab="assets">Open Assets</button></section>`}`;
+}
+function tradeComparisonScreen(){
+  const target=cardById(state.pendingTrade?.targetId || state.selectedTargetId); const offer=cardById(state.pendingTrade?.offerId || state.selectedOfferId);
+  if(!target || !offer){ state.pendingTrade=null; return tradeScreen(); }
+  const risk=riskLabel(offer,target); markMilestone('compare');
+  return `<div class="screen-head"><div><div class="eyebrow">Trade comparison</div><h1>Review the proposed swap</h1><p class="subtle">The demo uses fixed values. Decide based on rarity, demand, value, and collection preference.</p></div></div>
+  <div class="compare-grid"><article class="compare-card"><div class="eyebrow">You give</div><div class="mini-art" style="${artStyle(offer)};width:100%;max-width:92px;margin-bottom:10px">${escapeHtml(offer.member).slice(0,4).toUpperCase()}</div><div class="card-name">${escapeHtml(offer.group)} ${escapeHtml(offer.member)}</div><div class="card-meta">${offer.rarity} • Demand ${offer.demand} • Value ${offer.value}</div></article><article class="compare-card selected"><div class="eyebrow">You receive</div><div class="mini-art" style="${artStyle(target)};width:100%;max-width:92px;margin-bottom:10px">${escapeHtml(target.member).slice(0,4).toUpperCase()}</div><div class="card-name">${escapeHtml(target.group)} ${escapeHtml(target.member)}</div><div class="card-meta">${target.rarity} • Demand ${target.demand} • Value ${target.value}</div></article></div>
+  <section class="panel ${risk.className==='success'?'success':risk.className==='warning'?'warning':'danger'}"><div class="row between"><div><div class="eyebrow">Trade signal</div><div class="notice-title">${escapeHtml(risk.label)}</div><div class="subtle">${escapeHtml(risk.note)}</div></div><button class="btn secondary small" data-action="info" data-info="trade-signal" data-value="${escapeHtml(risk.label)}">Explain</button></div></section>
+  <section class="panel"><h3>Side-by-side details</h3><div class="kv"><span>Rarity difference</span><strong>${rarityScore(target.rarity)-rarityScore(offer.rarity)>=0?'+':''}${rarityScore(target.rarity)-rarityScore(offer.rarity)} tier</strong></div><div class="kv"><span>Demand difference</span><strong>${target.demand-offer.demand>=0?'+':''}${target.demand-offer.demand}</strong></div><div class="kv"><span>Value difference</span><strong>${target.value-offer.value>=0?'+':''}${target.value-offer.value}</strong></div><div class="kv"><span>Trade partner</span><strong>${escapeHtml(target.listing?.trader || 'Demo trader')}</strong></div>
+  <div class="stack" style="margin-top:14px"><button class="btn block" data-action="review-trade">Review Final Swap</button><button class="btn secondary block" data-action="clear-offer">Choose a Different Card</button><button class="btn ghost block" data-action="comparison-feedback">Was this comparison helpful?</button></div></section>`;
+}
+function assetsScreen(){
+  state.feedbackSeen.assets=true; saveState(); if(state.trades.length>2) markMilestone('assets');
+  const tab=state.assetsTab||'owned'; let cards=ownedCards();
+  if(tab==='trade') cards=ownedCards().filter(c=>c.tradeReady);
+  if(tab==='wishlist') cards=state.cards.filter(c=>c.wishlist);
+  return `<div class="screen-head"><div><div class="eyebrow">Assets / Collections</div><h1>Your collection</h1><p class="subtle">Manage owned, trade-ready, and wishlist cards in one collector workspace.</p></div><span class="badge brand">${ownedCards().length} owned</span></div>
+  <div class="tab-row"><button class="chip ${tab==='owned'?'active':''}" data-action="asset-tab" data-value="owned">Owned</button><button class="chip ${tab==='trade'?'active':''}" data-action="asset-tab" data-value="trade">Trade-ready</button><button class="chip ${tab==='wishlist'?'active':''}" data-action="asset-tab" data-value="wishlist">Wishlist</button></div>
+  <section class="panel flat" style="margin-top:12px"><div class="row between"><div><div class="eyebrow">Collection identity</div><div class="notice-title">Multi-Group Trader</div><div class="subtle">Your collection spans ${new Set(ownedCards().map(c=>c.group)).size} represented groups.</div></div><button class="btn secondary small" data-action="info" data-info="badge" data-value="Multi-Group Trader">Badge details</button></div></section>
+  ${cards.length?`<div class="grid card-grid">${cards.map(c=>cardTile(c,'assets')).join('')}</div>`:`<section class="panel empty"><h3>No cards in this view</h3><p>Try another collection filter or save a marketplace card.</p></section>`}
+  <section class="panel" style="margin-top:14px"><h3>Early-adopter checkpoint</h3><p class="subtle">Would this collection view help replace or complement how you currently organize photocards?</p><div class="row wrap"><button class="btn small" data-action="quick-feedback" data-key="assetsUse" data-value="Yes">Yes</button><button class="btn secondary small" data-action="quick-feedback" data-key="assetsUse" data-value="Maybe">Maybe</button><button class="btn secondary small" data-action="quick-feedback" data-key="assetsUse" data-value="No">No</button></div></section>`;
+}
+function ratingScreen(){
+  const tx=currentUnratedTrade();
+  if(!tx) return `<div class="screen-head"><div><div class="eyebrow">Rating</div><h1>Transaction feedback</h1><p class="subtle">Ratings reinforce trust after a completed trade.</p></div></div><section class="panel empty"><h3>No rating is currently required</h3><p>Complete a new simulated trade to unlock a rating for that transaction.</p><button class="btn" data-action="nav" data-tab="marketplace">Find a Trade</button></section>${recentRatings()}`;
+  const draft=state.ratingDraft;
+  const tags=['Fast communication','Card matched description','Would trade again','Careful packaging','Reliable collector'];
+  return `<div class="screen-head"><div><div class="eyebrow">Rating</div><h1>Rate ${escapeHtml(tx.partner)}</h1><p class="subtle">Your feedback applies only to transaction ${escapeHtml(tx.id)}.</p></div></div>
+  <section class="panel"><div class="kv"><span>You gave</span><strong>${escapeHtml(tx.from)}</strong></div><div class="kv"><span>You received</span><strong>${escapeHtml(tx.to)}</strong></div></section>
+  <section class="panel"><h3>Overall experience</h3><div class="stars">${[1,2,3,4,5].map(n=>`<button class="star ${draft.stars>=n?'active':''}" data-action="set-stars" data-value="${n}" aria-label="${n} stars">★</button>`).join('')}</div>
+  <div class="section-title"><h3>Experience tags</h3></div><div class="stack">${tags.map(tag=>`<label class="feedback-option"><input type="checkbox" data-action="rating-tag" value="${escapeHtml(tag)}" ${draft.tags.includes(tag)?'checked':''}><span>${escapeHtml(tag)}</span></label>`).join('')}</div>
+  <div class="section-title"><h3>Would you trade again?</h3></div><div class="row wrap"><button class="chip ${draft.again==='Yes'?'active':''}" data-action="rating-again" data-value="Yes">Yes</button><button class="chip ${draft.again==='Maybe'?'active':''}" data-action="rating-again" data-value="Maybe">Maybe</button><button class="chip ${draft.again==='No'?'active':''}" data-action="rating-again" data-value="No">No</button></div>
+  <div class="field" style="margin-top:14px"><label for="ratingComment">Optional note</label><textarea id="ratingComment" placeholder="What stood out about this simulated trade?">${escapeHtml(draft.comment)}</textarea></div>
+  <button class="btn block" style="margin-top:14px" data-action="submit-rating" ${draft.stars===0||!draft.again?'disabled':''}>Submit Rating</button></section>`;
+}
+function recentRatings(){
+  const rated=state.trades.filter(t=>t.rated).slice(-3).reverse();
+  return `<div class="section-title"><h2>Recent ratings</h2></div><div class="stack">${rated.map(t=>`<div class="panel flat"><div class="row between"><div><div class="card-name">${escapeHtml(t.partner)}</div><div class="card-meta">${escapeHtml(t.to)}</div></div><span class="badge warning">${t.stars} ★</span></div></div>`).join('')}</div>`;
+}
+function profileScreen(){
+  state.feedbackSeen.profile=true; saveState(); if(state.trades.length>2) markMilestone('profile');
+  const totalValue=ownedCards().reduce((s,c)=>s+c.value,0);
+  const groupCounts={}; ownedCards().forEach(c=>groupCounts[c.group]=(groupCounts[c.group]||0)+1);
+  const topGroup=Object.entries(groupCounts).sort((a,b)=>b[1]-a[1])[0]?.[0]||'Multi-group';
+  return `<div class="screen-head"><div><div class="eyebrow">Profile</div><h1>${escapeHtml(state.trader.name)}</h1><p class="subtle">Hardcore collector profile, permissions, trust, and identity progression.</p></div><div class="avatar">NC</div></div>
+  <section class="panel soft"><div class="row between"><div><div class="eyebrow">Trader rank</div><h2>${escapeHtml(state.trader.rank)}</h2><div class="subtle">${state.trader.progress}% toward ${escapeHtml(state.trader.nextRank)}</div></div><button class="btn secondary small" data-action="info" data-info="rank" data-value="${escapeHtml(state.trader.rank)}">Rank ladder</button></div><div class="progress-wrap" style="margin-top:12px"><div class="progress-bar" style="--progress:${state.trader.progress}%"></div></div></section>
+  <div class="stat-row">${infoButton('Trust score','trust',state.trader.trust+'/5')}${infoButton('Completed','completed',String(state.trader.completedTrades))}${infoButton('Collection','collection-value',String(totalValue))}</div>
+  <div class="section-title"><h2>Identity badges</h2></div><div class="row wrap">${state.trader.badges.map(b=>`<button class="chip" data-action="info" data-info="badge" data-value="${escapeHtml(b)}">${escapeHtml(b)}</button>`).join('')}</div>
+  <section class="panel" style="margin-top:14px"><h3>Collection snapshot</h3><div class="kv"><span>Owned cards</span><strong>${ownedCards().length}</strong></div><div class="kv"><span>Strongest group signal</span><strong>${escapeHtml(topGroup)}</strong></div><div class="kv"><span>Trade-ready</span><strong>${ownedCards().filter(c=>c.tradeReady).length}</strong></div><div class="kv"><span>Wishlist</span><strong>${state.cards.filter(c=>c.wishlist).length}</strong></div></section>
+  <div class="section-title"><h2>Recent trades</h2></div><div class="stack">${state.trades.slice(-3).reverse().map(t=>`<button class="panel flat" style="width:100%;text-align:left;cursor:pointer" data-action="trade-history" data-id="${t.id}"><div class="card-name">${escapeHtml(t.from)} → ${escapeHtml(t.to)}</div><div class="card-meta">With ${escapeHtml(t.partner)} • ${t.rated?'Rated '+t.stars+' ★':'Rating pending'}</div></button>`).join('')}</div>
+  <section class="panel"><h3>Early-adopter checkpoint</h3><p class="subtle">Would this profile help you assess and express your identity as a collector?</p><div class="row wrap"><button class="btn small" data-action="quick-feedback" data-key="profileUse" data-value="Yes">Yes</button><button class="btn secondary small" data-action="quick-feedback" data-key="profileUse" data-value="Maybe">Maybe</button><button class="btn secondary small" data-action="quick-feedback" data-key="profileUse" data-value="No">No</button></div></section>`;
+}
+function feedbackScreen(){
+  markMilestone('feedback');
+  const summary=feedbackSummary();
+  return `<div class="screen-head"><div><div class="eyebrow">Feedback summary</div><h1>Share your early-adopter feedback</h1><p class="subtle">Use the copy button during a facilitator-led session. No information is submitted automatically.</p></div></div>
+  <section class="panel"><div class="field"><label for="overallFeedback">Anything else the product team should know?</label><textarea id="overallFeedback" placeholder="Add final comments here...">${escapeHtml(state.feedback.overall)}</textarea></div><button class="btn secondary block" style="margin-top:12px" data-action="save-overall">Save Final Comment</button></section>
+  <section class="panel"><div class="summary-box" id="summaryText">${escapeHtml(summary)}</div><div class="stack" style="margin-top:12px"><button class="btn block" data-action="copy-feedback">Copy Feedback Summary</button><button class="btn block" disabled>Future Survey — Coming Soon</button></div><p class="disclaimer">If clipboard access is blocked by a local file preview, press and hold the summary text to select and copy it manually.</p></section>`;
+}
+function feedbackSummary(){
+  const latest=state.trades.slice(-1)[0];
+  return [
+    'KPOP TRADER DEMO — EARLY ADOPTER FEEDBACK',
+    `Version: ${APP_VERSION}`,
+    `Experience mode: ${state.mode==='guided'?'Guided Experience':'Explore Freely'}`,
+    `Guided milestones completed: ${state.guidedCompleted.length}/${milestones.length}`,
+    '',
+    `Card information sufficient: ${state.feedback.cardInfo||'Not answered'}`,
+    `Trade comparison helpful: ${state.feedback.comparison||'Not answered'}`,
+    `Trust requirement: ${state.feedback.trustNeed||'Not answered'}`,
+    `Assets usefulness: ${state.feedback.assetsUse||'Not answered'}`,
+    `Profile usefulness: ${state.feedback.profileUse||'Not answered'}`,
+    `Final comments: ${state.feedback.overall||'Not provided'}`,
+    '',
+    `New demo trade completed: ${state.trades.length>2?'Yes':'No'}`,
+    `Latest trade: ${latest?latest.from+' → '+latest.to+' with '+latest.partner:'None'}`,
+    `Latest trade rated: ${latest?.rated?'Yes — '+latest.stars+' stars':'No'}`,
+    '',
+    'Prototype notice: all cards, values, listings, scarcity, traders, and transactions are fictitious.'
+  ].join('\n');
+}
+function renderMain(){
+  inferMilestones();
+  let content='';
+  if(state.view.name==='card') content=cardDetailScreen(state.view.payload);
+  else if(state.view.name==='opportunities') content=tradeOpportunitiesScreen(state.view.payload);
+  else if(state.view.name==='feedback') content=feedbackScreen();
+  else {
+    if(state.currentTab==='marketplace') content=marketplaceScreen();
+    if(state.currentTab==='assets') content=assetsScreen();
+    if(state.currentTab==='trade') content=tradeScreen();
+    if(state.currentTab==='rating') content=ratingScreen();
+    if(state.currentTab==='profile') content=profileScreen();
+  }
+  document.getElementById('root').innerHTML=appShell(content);
+  bindDynamicFields();
+}
+function render(){
+  const root=document.getElementById('root');
+  if(startupChoicePending){root.innerHTML=modeChoiceScreen(true);return;}
+  if(!state.mode){ root.innerHTML=modeChoiceScreen(false); return; }
+  renderMain();
+}
+function bindDynamicFields(){
+  const comment=document.getElementById('ratingComment'); if(comment) comment.addEventListener('input',e=>{state.ratingDraft.comment=e.target.value;saveState();});
+}
+function navigate(tab){ state.currentTab=tab; state.view={name:'tab',payload:null}; if(tab==='assets') state.feedbackSeen.assets=true; if(tab==='profile') state.feedbackSeen.profile=true; saveState(); render(); window.scrollTo(0,0); }
+function chooseMode(mode){ startupChoicePending=false; state.mode=mode; state.currentTab='marketplace'; state.view={name:'tab',payload:null}; saveState(); render(); }
+function startFresh(){ clearSaved(); startupChoicePending=false; state=deepClone(initialState); document.getElementById('root').innerHTML=modeChoiceScreen(false); }
+function resetDemo(){
+  openModal('Reset the demo?',`<p>This will restore the original collection, trade history, ratings, rank, badges, guided progress, and feedback answers.</p><div class="stack"><button class="btn danger block" id="confirmReset">Reset Demo</button><button class="btn secondary block" id="cancelReset">Cancel</button></div>`,{eyebrow:'Destructive action',onOpen:()=>{
+    document.getElementById('confirmReset').addEventListener('click',()=>{closeModal();startFresh();});
+    document.getElementById('cancelReset').addEventListener('click',closeModal);
+  }});
+}
+function modeMenu(){
+  openModal('Demo mode',`<div class="mode-menu"><button class="mode-option ${state.mode==='guided'?'current':''}" data-modal-action="switch-mode" data-mode="guided"><span>Guided Experience</span><span>${state.mode==='guided'?'Current':'›'}</span></button><button class="mode-option ${state.mode==='free'?'current':''}" data-modal-action="switch-mode" data-mode="free"><span>Explore Freely</span><span>${state.mode==='free'?'Current':'›'}</span></button><button class="mode-option reset" data-modal-action="reset"><span>Reset Demo</span><span>›</span></button></div><p class="disclaimer">Switching modes preserves cards, trades, ratings, and feedback. Reset clears everything and returns to the opening question.</p>`,{eyebrow:'Persistent options',onOpen:()=>{
+    document.querySelectorAll('[data-modal-action="switch-mode"]').forEach(b=>b.addEventListener('click',()=>{
+      const m=b.dataset.mode; if(m===state.mode){closeModal();return;}
+      openModal('Switch experience mode?',`<p>Your collection, completed actions, ratings, and feedback will remain unchanged.</p><div class="stack"><button class="btn block" id="confirmSwitch">Switch to ${m==='guided'?'Guided Experience':'Explore Freely'}</button><button class="btn secondary block" id="cancelSwitch">Cancel</button></div>`,{eyebrow:'Keep current progress',onOpen:()=>{
+        document.getElementById('confirmSwitch').addEventListener('click',()=>{state.mode=m;saveState();closeModal();render();});
+        document.getElementById('cancelSwitch').addEventListener('click',closeModal);
+      }});
+    }));
+    document.querySelector('[data-modal-action="reset"]').addEventListener('click',()=>{closeModal();resetDemo();});
+  }});
+}
+function infoModal(type,value){
+  const map={
+    rarity:['Rarity',`Rarity is a demo classification representing simulated scarcity. “${value}” is not a verified production count.`],
+    demand:['Fan demand',`Fan demand is a fixed 0–100 demo indicator representing simulated collector interest. This card displays ${value}.`],
+    value:['Market value',`Market value is a static demo reference used for comparison. It is not a price quote or verified sales history.`],
+    'hot-zone':['Marketplace hot zone','The hot zone combines fictitious demand spikes, ending-soon listings, and wishlist matches to demonstrate urgency without changing the underlying values.'],
+    'trade-signal':['Trade signal',`${value} is a lightweight decision cue based on the fixed value difference. It does not guarantee fairness, authenticity, or future value.`],
+    badge:['Collector identity badge',`${value} reflects collection behavior or specialization inside the demo. Badges can evolve after trades and collection changes.`],
+    rank:['Trader rank',`${value} sits within the demo ladder: Rookie Trader → Verified Trader → Elite Negotiator → K-Pop Market Legend.`],
+    trust:['Trust score',`The ${value} trust score is fictitious and demonstrates how ratings could help collectors evaluate counterparties.`],
+    completed:['Completed trades',`${value} represents fictitious historical activity for the demo profile.`],
+    'collection-value':['Collection value',`${value} is the sum of fixed demo values for currently owned cards. It is not a financial valuation.`]
+  };
+  const x=map[type]||['Demo information','This information is simulated for prototype feedback.'];
+  openModal(x[0],`<p>${escapeHtml(x[1])}</p><button class="btn block" id="infoClose">Close</button>`,{onOpen:()=>document.getElementById('infoClose').addEventListener('click',closeModal)});
+  if(['rarity','demand','value'].includes(type)){state.feedbackSeen.card=true;markMilestone('inspect');}
+}
+function traderPreview(name,primary){
+  const target=cardById(state.selectedTargetId); const isPrimary=primary==='yes';
+  openModal(name,`<div class="row"><div class="avatar">${escapeHtml(name).slice(0,2).toUpperCase()}</div><div><div class="card-name">${escapeHtml(name)}</div><div class="card-meta">${isPrimary?target.listing.trust:4.7} trust • ${isPrimary?target.listing.trades:92} completed trades</div></div></div><div style="margin-top:14px"><div class="kv"><span>Collection focus</span><strong>${escapeHtml(target.group)} and multi-group</strong></div><div class="kv"><span>Typical response</span><strong>Within 3 hours</strong></div><div class="kv"><span>Would trade again</span><strong>96% simulated</strong></div></div><button class="btn block" style="margin-top:14px" id="startTradeFromTrader">Start Trade</button>`,{eyebrow:'Trader profile preview',onOpen:()=>document.getElementById('startTradeFromTrader').addEventListener('click',()=>{state.selectedTrader=name;state.currentTab='trade';state.view={name:'tab',payload:null};saveState();closeModal();render();})});
+}
+function marketFilters(){
+  openModal('Filter Marketplace',`<p class="subtle">These controls update the visible demo layout only. Values remain fixed.</p><div class="stack"><button class="mode-option" data-filter="all">All groups</button><button class="mode-option" data-filter="BTS">BTS</button><button class="mode-option" data-filter="BLACKPINK">BLACKPINK</button><button class="mode-option" data-filter="SHINee">SHINee</button><button class="mode-option" data-filter="ENHYPEN">ENHYPEN</button></div>`,{onOpen:()=>document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{state.marketFilter=b.dataset.filter;saveState();closeModal();render();showToast(`${b.dataset.filter==='all'?'All groups':b.dataset.filter} filter applied.`);}))});
+}
+function toggleWishlist(id){ const c=cardById(id); if(!c)return; c.wishlist=!c.wishlist;saveState();showToast(c.wishlist?'Added to wishlist':'Removed from wishlist');render(); }
+function toggleTradeReady(id){ const c=cardById(id); if(!c||!c.owned)return; c.tradeReady=!c.tradeReady;saveState();showToast(c.tradeReady?'Marked trade-ready':'Removed from trade-ready');render(); }
+function openCard(id){ state.view={name:'card',payload:id};saveState();render();window.scrollTo(0,0); }
+function viewOpportunities(id){ state.view={name:'opportunities',payload:id};state.selectedTargetId=id;saveState();render();window.scrollTo(0,0); }
+function selectOffer(id){ const offer=cardById(id),target=cardById(state.selectedTargetId); if(!offer||!offer.owned||!offer.tradeReady||!target||target.owned){showToast('That trade is no longer available.');return;} state.selectedOfferId=id;state.pendingTrade={offerId:id,targetId:target.id,partner:state.selectedTrader||target.listing.trader};state.feedbackSeen.compare=true;saveState();render();window.scrollTo(0,0); }
+function clearOffer(){ state.selectedOfferId=null;state.pendingTrade=null;saveState();render(); }
+function reviewTrade(){
+  const p=state.pendingTrade,offer=cardById(p?.offerId),target=cardById(p?.targetId);
+  if(!p||!offer||!target||!offer.owned||target.owned){showToast('This swap is no longer valid.');state.pendingTrade=null;saveState();render();return;}
+  openModal('Confirm this simulated swap?',`<div class="kv"><span>You give</span><strong>${escapeHtml(offer.group)} ${escapeHtml(offer.member)}</strong></div><div class="kv"><span>You receive</span><strong>${escapeHtml(target.group)} ${escapeHtml(target.member)}</strong></div><div class="kv"><span>Trade partner</span><strong>${escapeHtml(p.partner)}</strong></div><p class="disclaimer">This is a prototype action. No real card changes hands.</p><div class="stack"><button class="btn block" id="confirmTrade">Confirm Trade</button><button class="btn secondary block" id="cancelTrade">Cancel</button></div>`,{eyebrow:'Final review',onOpen:()=>{
+    document.getElementById('confirmTrade').addEventListener('click',completeTrade);
+    document.getElementById('cancelTrade').addEventListener('click',closeModal);
+  }});
+}
+function completeTrade(){
+  const p=state.pendingTrade,offer=cardById(p.offerId),target=cardById(p.targetId);
+  if(!offer||!target||!offer.owned||target.owned){closeModal();showToast('This swap is no longer valid.');return;}
+  offer.owned=false; offer.tradeReady=false; offer.listing={trader:state.trader.name,trust:state.trader.trust,trades:state.trader.completedTrades,expires:'Demo listing'};
+  target.owned=true; target.tradeReady=false; delete target.listing; target.wishlist=false;
+  const tx={id:'t-'+Date.now(),from:`${offer.group} ${offer.member} ${offer.edition}`,to:`${target.group} ${target.member} ${target.edition}`,partner:p.partner,rated:false,stars:0,date:'Current demo session'};
+  state.trades.push(tx); state.trader.completedTrades+=1;
+  if(state.trader.rank==='Verified Trader'){ state.trader.rank='Elite Negotiator';state.trader.nextRank='K-Pop Market Legend';state.trader.progress=14; }
+  if(!state.trader.badges.includes(`${target.group} Core Collector`)) state.trader.badges.push(`${target.group} Core Collector`);
+  state.pendingTrade=null;state.selectedOfferId=null;state.selectedTargetId=null;state.selectedTrader=null;state.ratingDraft={stars:0,tags:[],again:null,comment:''};state.feedbackSeen.trade=true;markMilestone('trade');saveState();closeModal();
+  openModal('Trade completed',`<div class="panel success"><div class="eyebrow">Collection updated</div><h2>${escapeHtml(target.group)} ${escapeHtml(target.member)} is now in your Assets</h2><p class="subtle">Your rank is now ${escapeHtml(state.trader.rank)} and a ${escapeHtml(target.group)} collection badge has been added.</p></div><div class="stack"><button class="btn block" id="goRate">Rate This Trade</button><button class="btn secondary block" id="goAssets">Review Updated Assets</button></div>`,{eyebrow:'Simulated result',onOpen:()=>{
+    document.getElementById('goRate').addEventListener('click',()=>{closeModal();navigate('rating');});
+    document.getElementById('goAssets').addEventListener('click',()=>{closeModal();navigate('assets');});
+  }});
+}
+function cardFeedback(){
+  openModal('Was the card information sufficient?',`<p class="subtle">Choose the response that best reflects this prototype screen.</p><div class="stack"><button class="mode-option" data-answer="Yes">Yes, it covered what I need</button><button class="mode-option" data-answer="Partly">Partly, some collector details are missing</button><button class="mode-option" data-answer="No">No, it needs substantially more detail</button></div>`,{eyebrow:'Early-adopter checkpoint',onOpen:()=>document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{state.feedback.cardInfo=b.dataset.answer;state.feedbackSeen.card=true;markMilestone('inspect');saveState();closeModal();showToast('Feedback saved');}))});
+}
+function comparisonFeedback(){
+  openModal('Was this comparison helpful?',`<div class="stack"><button class="mode-option" data-answer="Yes">Yes</button><button class="mode-option" data-answer="Somewhat">Somewhat</button><button class="mode-option" data-answer="No">No</button></div><div class="field" style="margin-top:14px"><label for="trustNeed">What would you need before trusting a real trade?</label><textarea id="trustNeed" placeholder="Authenticity checks, condition details, shipping protection...">${escapeHtml(state.feedback.trustNeed)}</textarea></div><button class="btn block" style="margin-top:12px" id="saveCompareFeedback">Save Response</button>`,{eyebrow:'Early-adopter checkpoint',onOpen:()=>{
+    let answer=state.feedback.comparison||'';
+    document.querySelectorAll('[data-answer]').forEach(b=>b.addEventListener('click',()=>{answer=b.dataset.answer;document.querySelectorAll('[data-answer]').forEach(x=>x.classList.toggle('current',x===b));}));
+    document.getElementById('saveCompareFeedback').addEventListener('click',()=>{state.feedback.comparison=answer||'Not selected';state.feedback.trustNeed=document.getElementById('trustNeed').value.trim();state.feedbackSeen.compare=true;markMilestone('compare');saveState();closeModal();showToast('Feedback saved');});
+  }});
+}
+function submitRating(){
+  const tx=currentUnratedTrade(); if(!tx||state.ratingDraft.stars===0||!state.ratingDraft.again)return;
+  tx.rated=true;tx.stars=state.ratingDraft.stars;tx.tags=[...state.ratingDraft.tags];tx.again=state.ratingDraft.again;tx.comment=state.ratingDraft.comment;
+  state.trader.trust=Math.min(5,Math.round((state.trader.trust+.02)*100)/100);markMilestone('rate');saveState();showToast('Rating submitted');render();
+}
+function guidedChecklist(){
+  inferMilestones(); const next=nextMilestone();
+  openModal('Guided journey',`<div class="checklist">${milestones.map(m=>`<div class="check-item ${state.guidedCompleted.includes(m.id)?'done':''} ${next?.id===m.id?'current':''}"><div class="check-dot">${state.guidedCompleted.includes(m.id)?'✓':''}</div><div><div class="card-name">${escapeHtml(m.label)}</div><div class="card-meta">${escapeHtml(m.hint)}</div></div></div>`).join('')}</div>`,{eyebrow:'Flexible guidance'});
+}
+function tradeHistory(id){ const t=state.trades.find(x=>x.id===id); if(!t)return; openModal('Trade details',`<div class="kv"><span>You gave</span><strong>${escapeHtml(t.from)}</strong></div><div class="kv"><span>You received</span><strong>${escapeHtml(t.to)}</strong></div><div class="kv"><span>Trade partner</span><strong>${escapeHtml(t.partner)}</strong></div><div class="kv"><span>Rating</span><strong>${t.rated?t.stars+' stars':'Pending'}</strong></div>`,{eyebrow:'Recent trade'}); }
+function copyFeedback(){
+  const text=feedbackSummary();
+  const fallback=()=>{const box=document.getElementById('summaryText'); if(box){const range=document.createRange();range.selectNodeContents(box);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);}showToast('Select and copy the highlighted summary manually.');};
+  if(navigator.clipboard && window.isSecureContext){navigator.clipboard.writeText(text).then(()=>showToast('Feedback summary copied')).catch(fallback);} else fallback();
+}
+
+document.addEventListener('click',function(e){
+  const el=e.target.closest('[data-action]'); if(!el)return;
+  const a=el.dataset.action;
+  if(a==='resume'){startupChoicePending=false;if(!state.mode){render();}else{render();}return;}
+  if(a==='start-fresh'){startFresh();return;}
+  if(a==='choose-mode'){chooseMode(el.dataset.mode);return;}
+  if(a==='nav'){navigate(el.dataset.tab);return;}
+  if(a==='mode-menu'){modeMenu();return;}
+  if(a==='open-feedback'){state.view={name:'feedback',payload:null};saveState();render();window.scrollTo(0,0);return;}
+  if(a==='guided-checklist'){guidedChecklist();return;}
+  if(a==='open-card'){openCard(el.dataset.id);return;}
+  if(a==='back'){state.view={name:'tab',payload:null};saveState();render();window.scrollTo(0,0);return;}
+  if(a==='info'){infoModal(el.dataset.info,el.dataset.value);return;}
+  if(a==='view-opportunities'){viewOpportunities(el.dataset.id);return;}
+  if(a==='trader-preview'){traderPreview(el.dataset.trader,el.dataset.primary);return;}
+  if(a==='market-filters'){marketFilters();return;}
+  if(a==='clear-market-filter'){state.marketFilter='all';saveState();render();return;}
+  if(a==='toggle-wishlist'){toggleWishlist(el.dataset.id);return;}
+  if(a==='toggle-trade-ready'){toggleTradeReady(el.dataset.id);return;}
+  if(a==='select-offer'){selectOffer(el.dataset.id);return;}
+  if(a==='clear-offer'){clearOffer();return;}
+  if(a==='review-trade'){reviewTrade();return;}
+  if(a==='card-feedback'){cardFeedback();return;}
+  if(a==='comparison-feedback'){comparisonFeedback();return;}
+  if(a==='asset-tab'){state.assetsTab=el.dataset.value;saveState();render();return;}
+  if(a==='quick-feedback'){state.feedback[el.dataset.key]=el.dataset.value;saveState();showToast('Feedback saved');render();return;}
+  if(a==='set-stars'){state.ratingDraft.stars=Number(el.dataset.value);saveState();render();return;}
+  if(a==='rating-again'){state.ratingDraft.again=el.dataset.value;saveState();render();return;}
+  if(a==='submit-rating'){submitRating();return;}
+  if(a==='trade-history'){tradeHistory(el.dataset.id);return;}
+  if(a==='save-overall'){state.feedback.overall=(document.getElementById('overallFeedback')?.value||'').trim();saveState();showToast('Final comment saved');render();return;}
+  if(a==='copy-feedback'){copyFeedback();return;}
+});
+document.addEventListener('change',function(e){
+  if(e.target.matches('[data-action="rating-tag"]')){const v=e.target.value; if(e.target.checked&&!state.ratingDraft.tags.includes(v))state.ratingDraft.tags.push(v); if(!e.target.checked)state.ratingDraft.tags=state.ratingDraft.tags.filter(x=>x!==v);saveState();}
+});
+render();
+})();
+</script>
 </body>
 </html>
